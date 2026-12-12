@@ -14,7 +14,6 @@ vim.o.autoindent = true
 vim.o.clipboard = "unnamedplus"
 vim.o.confirm = true
 vim.o.number = true
-vim.o.pumheight = 5
 vim.o.relativenumber = true
 vim.o.shiftwidth = 4
 vim.o.tabstop = 4
@@ -59,11 +58,6 @@ vim.pack.add {
 	gh("sainnhe/gruvbox-material"),
 	gh("stevearc/dressing.nvim"),
 	gh("stevearc/aerial.nvim"), -- A code outline window for navigation
-	-- Dev
-	gh("nvim-flutter/flutter-tools.nvim"),
-	gh("jlcrochet/vim-razor"),
-	-- gh("Aietes/esp32.nvim"),
-	gh("phelipetls/vim-hugo"),
 	-- Notetaking
 	gh("kaarmu/typst.vim"),
 	gh("MeanderingProgrammer/render-markdown.nvim"),
@@ -88,7 +82,6 @@ require("nvim-treesitter").setup {
 --
 -- blink.cmp
 local cmp = require('blink.cmp')
-cmp.build():wait(60000)
 cmp.setup({
 	keymap = {
 		preset = "none",
@@ -134,6 +127,7 @@ require("snacks").setup({})
 require("guess-indent").setup {}
 -- indent-blankline
 require("ibl").setup()
+require("todo-comments").setup({})
 
 -- LSP
 --
@@ -204,14 +198,6 @@ vim.lsp.config('lua_ls', {
 })
 
 -- Dev
---
--- esp32.nvim
--- require("esp32").setup()
-
--- vim.lsp.config("clangd", require("esp32").lsp_config())
--- vim.lsp.enable("clangd")
--- Flutter-tools
-require("flutter-tools").setup({})
 
 
 -- Formatter
@@ -220,6 +206,7 @@ require("flutter-tools").setup({})
 require("conform").setup({
 	formatters_by_ft = {
 		-- lua = { "stylua" },
+		python = { "ruff_format" },
 		html = { "prettier" },
 		htmlhugo = { "prettier" },
 		markdown = { "prettier" },
